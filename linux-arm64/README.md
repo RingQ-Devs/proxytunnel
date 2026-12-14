@@ -1,6 +1,6 @@
 # RingQ Secure Tunnel Client 3.4 for linux/arm64 (Fanvil A710)
 
-Everything in this folder as one download: [ringq-tunnel-3.4.1-linux-arm64.zip](https://github.com/RingQ-Devs/proxytunnel/raw/main/linux-arm64/ringq-tunnel-3.4.1-linux-arm64.zip). SHA-256 of the zip: `4dcbb53141b1e9b410cf322c9cbeedb8007dff66495aeed5ba15e9ce27d9f7e1`.
+Everything in this folder as one download: [ringq-tunnel-3.4.2-linux-arm64.zip](https://github.com/RingQ-Devs/proxytunnel/raw/main/linux-arm64/ringq-tunnel-3.4.2-linux-arm64.zip). SHA-256 of the zip: `34132febb0a8fd1360421533f5c0ca3ad2eb920043f8882252250af70948b713`.
 
 ## What's new in 3.4
 

@@ -1,17 +1,17 @@
 {
   "product": "ringq-secure-tunnel",
-  "version": "3.4.1",
+  "version": "3.4.2",
   "released": "2026-12-15",
-  "notes": "Box fills in its own office (LAN) IP when its config has none, so the audio relay starts again after an installer rerun. Includes everything in 3.4.",
+  "notes": "BLF (busy lamp) lights and other phone requests now work through the box: they are sent with the PBX domain instead of the box address. Includes everything in 3.4.1.",
   "builds": {
     "amd64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/sipproxy",
-      "sha256": "f40badb87d40f51545e21866fca5c4f072e14fb2db3ccc53bda4631c793ffdf5",
+      "sha256": "91fada2a193344c1a29d5ab72494420c05f0aa7feecb4c68e2402cb9e80232fe",
       "size": 11665592
     },
     "arm64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/linux-arm64/sipproxy",
-      "sha256": "f4c00a88da49caef0c1b8853a49e7b1295521e0e81abf6783427b5ffc0d55719",
+      "sha256": "00aacf3fa7d758754aae77844ac646000015aa4afbc49c6b38fd1f1bdc34e010",
       "size": 11010232
     }
   }

@@ -2,7 +2,7 @@
 
 **Current version: 3.4.** What's new is listed in [`linux-arm64/README.md`](linux-arm64/README.md#whats-new-in-34).
 
-**Downloads:** linux/x86-64 is `sipproxy` and `install.sh` in this folder. linux/arm64 (for example the Fanvil A710) is in [`linux-arm64/`](linux-arm64/), or as one file: [ringq-tunnel-3.4.1-linux-arm64.zip](https://github.com/RingQ-Devs/proxytunnel/raw/main/linux-arm64/ringq-tunnel-3.4.1-linux-arm64.zip).
+**Downloads:** linux/x86-64 is `sipproxy` and `install.sh` in this folder. linux/arm64 (for example the Fanvil A710) is in [`linux-arm64/`](linux-arm64/), or as one file: [ringq-tunnel-3.4.2-linux-arm64.zip](https://github.com/RingQ-Devs/proxytunnel/raw/main/linux-arm64/ringq-tunnel-3.4.2-linux-arm64.zip).
 
 **Install or update a box (x86-64):** run `curl -fsSL https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/install.sh | sudo bash` on the box. Boxes on 3.4 or later update from the RingQ portal (Secure Tunnel, Manage, Update now).
 

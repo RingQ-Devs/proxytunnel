@@ -1,0 +1,43 @@
+# RingQ NX Device SIP Proxy Configuration
+# Edit then run: systemctl restart ringqproxy
+
+admin:
+  addr: "192.168.10.152:8899"
+
+proxies:
+  - name: "RingQ-Proxy"
+    auth-key: "YOUR_TUNNEL_AUTH_KEY"
+    device-id: "YOUR_DEVICE_ID"
+    pbx-domain: "pbx.example.com"
+    pbx-api-url: "https://pbx.example.com:443"
+    dialog-timeout: 1200
+    must-record-route: true
+    keep-next-hop-route: "no"
+
+    listens:
+      - address: "192.168.10.152"
+        udp-port: 5060
+        tcp-port: 5061
+        via: "udp://203.0.113.10:5060"
+        backends:
+          - address: "tcp://pbx.example.com:6010"
+
+    route:
+      - dests: ["pbx.example.com"]
+        protocol: tcp
+        nexthop: "pbx.example.com:6010"
+      - dests: ["default"]
+        protocol: tcp
+        nexthop: "pbx.example.com:6010"
+
+    hosts:
+      - name: "pbx.example.com"
+        ip: "pbx.example.com"
+      - name: "192.168.10.152,203.0.113.10"
+        ip: "192.168.10.152"
+
+hosts:
+  - name: "pbx.example.com"
+    ip: "pbx.example.com"
+  - name: "192.168.10.152,203.0.113.10"
+    ip: "192.168.10.152"

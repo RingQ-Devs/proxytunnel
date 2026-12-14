@@ -196,8 +196,15 @@ if [[ -f "${CONFIG_FILE}" ]]; then
         sed 's|.*tcp://||;s|:.*||;s|".*||' || echo "")
     E_TUNNEL_PORT=$(grep -m1 'address: "tcp://' "${CONFIG_FILE}" 2>/dev/null | \
         grep -oP ':\d+"' | tr -d ':"' || echo "")
-    E_LAN_IP=$(grep -m1 '^[[:space:]]*address:' "${CONFIG_FILE}" 2>/dev/null | \
-        head -1 | sed 's/.*: //;s/"//g;s/ .*//' || echo "")
+    # LAN IP: the listen address ("- address: \"10.0.0.5\"" under listens:),
+    # else the admin addr host. The old pattern missed the "- " list marker
+    # and came back empty, so a --yes rerun wrote a config with no LAN IP.
+    E_LAN_IP=$(grep -E '^[[:space:]]*-?[[:space:]]*address:' "${CONFIG_FILE}" 2>/dev/null | \
+        grep -v 'tcp://' | head -1 | sed 's/.*address:[[:space:]]*//;s/"//g;s/[[:space:]].*//' || echo "")
+    if [[ -z "${E_LAN_IP}" ]]; then
+        E_LAN_IP=$(grep -m1 '^[[:space:]]*addr:' "${CONFIG_FILE}" 2>/dev/null | \
+            sed 's/.*addr:[[:space:]]*//;s/"//g;s/:[0-9]*$//' || echo "")
+    fi
     E_PUBLIC_IP=$(grep -m1 'via: "udp://' "${CONFIG_FILE}" 2>/dev/null | \
         sed 's|.*udp://||;s|:.*||;s|"||g' || echo "")
     E_UDP_PORT=$(grep -m1 'udp-port:' "${CONFIG_FILE}" 2>/dev/null | grep -oP '\d+' || echo "")
@@ -217,6 +224,12 @@ if ($OPT_YES || $OPT_REINSTALL) && $CONFIG_EXISTS && ! $OPT_RECONFIGURE; then
     TUNNEL_PORT="${E_TUNNEL_PORT}";   LAN_IP="${E_LAN_IP}"
     PUBLIC_IP="${E_PUBLIC_IP}";        UDP_PORT="${E_UDP_PORT}"
     TCP_PORT="${E_TCP_PORT}";          ADMIN_PORT="${E_ADMIN_PORT}"
+    # Never write an empty value back: fall back to what this box detects.
+    [[ -z "${LAN_IP}" ]]     && LAN_IP="${DETECTED_LAN_IP}" && \
+        warn "LAN IP missing in the existing config; using detected ${LAN_IP}"
+    [[ -z "${UDP_PORT}" ]]   && UDP_PORT=5060
+    [[ -z "${TCP_PORT}" ]]   && TCP_PORT=5061
+    [[ -z "${ADMIN_PORT}" ]] && ADMIN_PORT=8899
     echo -e "${CYAN}  Using existing configuration (--yes). Use --reconfigure to change.${NC}"
 else
     echo -e "${CYAN}  Enter PBX Domain and Auth Key. All other values are auto-detected.${NC}"
@@ -952,7 +965,9 @@ section "Done"
 echo ""
 echo -e "${BOLD}${GREEN}RingQ NX Device Proxy installed successfully.${NC}"
 echo ""
-echo -e "  Version  : ${CYAN}$(cat ${INSTALL_DIR}/version.txt 2>/dev/null || echo unknown)${NC}"
+_APP_VER=$(RINGQ_SELFTEST=1 timeout 10 "${INSTALL_DIR}/${BINARY_NAME}" 2>/dev/null | awk '/^ringq-tunnel /{print $2; exit}')
+_BUILD=$(cat ${INSTALL_DIR}/version.txt 2>/dev/null || echo unknown)
+echo -e "  Version  : ${CYAN}${_APP_VER:-unknown}${NC}  (build ${_BUILD})"
 echo -e "  Config   : ${CYAN}${CONFIG_FILE}${NC}"
 echo -e "  Logs     : ${YELLOW}journalctl -u ${SERVICE_NAME} -f${NC}"
 echo -e "  Status   : ${YELLOW}systemctl status ${SERVICE_NAME}${NC}"

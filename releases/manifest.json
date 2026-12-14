@@ -1,17 +1,17 @@
 {
   "product": "ringq-secure-tunnel",
-  "version": "3.4.2",
+  "version": "3.4.3",
   "released": "2026-12-15",
-  "notes": "BLF (busy lamp) lights and other phone requests now work through the box: they are sent with the PBX domain instead of the box address. Includes everything in 3.4.1.",
+  "notes": "Desk phones come back on their own within 2 minutes after the box restarts or updates (the box now asks phones to re-register every 2 minutes). Includes everything in 3.4.2.",
   "builds": {
     "amd64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/sipproxy",
-      "sha256": "91fada2a193344c1a29d5ab72494420c05f0aa7feecb4c68e2402cb9e80232fe",
+      "sha256": "e6e65043b7d5ad81f1d098dd3f792d703a76b33989bf814a0cb1767313e7a71a",
       "size": 11665592
     },
     "arm64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/linux-arm64/sipproxy",
-      "sha256": "00aacf3fa7d758754aae77844ac646000015aa4afbc49c6b38fd1f1bdc34e010",
+      "sha256": "7338019b92daee7ddd9a8435ee4638e712a03d570e2775521fcbaf19ca318c3b",
       "size": 11010232
     }
   }

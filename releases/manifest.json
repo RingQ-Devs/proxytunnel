@@ -1,17 +1,17 @@
 {
   "product": "ringq-secure-tunnel",
-  "version": "3.4",
+  "version": "3.4.1",
   "released": "2026-12-15",
-  "notes": "One-press update from the portal, box status and settings pages, web page password, fix for one-way audio with phones that need audio from the port they send to.",
+  "notes": "Box fills in its own office (LAN) IP when its config has none, so the audio relay starts again after an installer rerun. Includes everything in 3.4.",
   "builds": {
     "amd64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/sipproxy",
-      "sha256": "6fe29299e57c8af1151ab52f2ce7408760e889684ad9aa7a9e474b001f1e5188",
-      "size": 11653304
+      "sha256": "f40badb87d40f51545e21866fca5c4f072e14fb2db3ccc53bda4631c793ffdf5",
+      "size": 11665592
     },
     "arm64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/linux-arm64/sipproxy",
-      "sha256": "a77c204ca6281b0bcb9c98c8d21fe0121c893928bff93807335dc3b574c8c188",
+      "sha256": "f4c00a88da49caef0c1b8853a49e7b1295521e0e81abf6783427b5ffc0d55719",
       "size": 11010232
     }
   }

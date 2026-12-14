@@ -1,0 +1,18 @@
+RingQ Secure Tunnel Client (sipproxy) 3.2 for linux/arm64
+Copyright RingQ Ltd.
+
+This product is based on sipproxy by ochinchina (https://github.com/ochinchina/sipproxy),
+licensed under the Apache License, Version 2.0 (licenses/ochinchina_sipproxy_LICENSE.txt),
+with changes by RingQ Ltd (tunnel authentication, bind/heartbeat, RTP relay, NAT handling).
+
+It also includes these open-source Go modules, each under the licence in the licenses folder:
+  - github.com_cpuguy83_go-md2man_v2.txt
+  - github.com_go-redis_redis.txt
+  - github.com_google_uuid.txt
+  - github.com_russross_blackfriday_v2.txt
+  - github.com_urfave_cli_v2.txt
+  - github.com_xrash_smetrics.txt
+  - go.uber.org_multierr.txt
+  - go.uber.org_zap.txt
+  - gopkg.in_natefinch_lumberjack.v2.txt
+  - gopkg.in_yaml.v3.txt

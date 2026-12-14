@@ -1,0 +1,27 @@
+[Unit]
+Description=RingQ Secure Tunnel Client (SIP proxy)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=5
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/ringqproxy
+ExecStart=/root/ringqproxy/sipproxy -c /root/ringqproxy/sip-proxy.yaml --log-level Info
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=10s
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=ringqproxy
+NoNewPrivileges=yes
+ProtectSystem=strict
+ReadWritePaths=/root/ringqproxy
+PrivateTmp=yes
+LimitNOFILE=65536
+LimitNPROC=512
+
+[Install]
+WantedBy=multi-user.target

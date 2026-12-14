@@ -1,5 +1,7 @@
 # RingQ Tunnel — Complete Architecture & Developer Guide
 
+**Downloads:** linux/x86-64 is `sipproxy` and `install.sh` in this folder. linux/arm64 (for example the Fanvil A710) is in [`linux-arm64/`](linux-arm64/), or as one file: [ringq-tunnel-3.2-linux-arm64.zip](https://github.com/RingQ-Devs/proxytunnel/raw/main/linux-arm64/ringq-tunnel-3.2-linux-arm64.zip).
+
 ---
 
 ## 1. Authentication Model

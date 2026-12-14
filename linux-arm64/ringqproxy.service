@@ -2,17 +2,16 @@
 Description=RingQ Secure Tunnel Client (SIP proxy)
 After=network-online.target
 Wants=network-online.target
-StartLimitIntervalSec=300
-StartLimitBurst=5
+# Never give up restarting: the portal's Restart service and Update exit on purpose.
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
 User=root
 WorkingDirectory=/root/ringqproxy
 ExecStart=/root/ringqproxy/sipproxy -c /root/ringqproxy/sip-proxy.yaml --log-level Info
-ExecReload=/bin/kill -HUP $MAINPID
-Restart=on-failure
-RestartSec=10s
+Restart=always
+RestartSec=5s
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=ringqproxy

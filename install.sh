@@ -672,17 +672,17 @@ Description=RingQ NX Device SIP Proxy
 Documentation=https://github.com/RingQ-Devs/proxytunnel
 After=network-online.target
 Wants=network-online.target
-StartLimitIntervalSec=300
-StartLimitBurst=5
+# Never give up restarting (was 5 tries in 300 s, then down for good).
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
 User=root
 WorkingDirectory=${INSTALL_DIR}
 ExecStart=${INSTALL_DIR}/${BINARY_NAME} -c ${CONFIG_FILE} --log-level Info
-ExecReload=/bin/kill -HUP \$MAINPID
-Restart=on-failure
-RestartSec=10s
+# Restart=always: the portal's "Restart service" exits the process on purpose.
+Restart=always
+RestartSec=5s
 StandardOutput=journal
 StandardError=journal
 SyslogIdentifier=${SERVICE_NAME}
@@ -897,7 +897,7 @@ section "Status Command"
 INSTALL_PHASE="status-command"
 
 STATUS_CMD="/usr/local/bin/ringqtunnel-status"
-STATUS_URL="https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/master/ringqtunnel-status"
+STATUS_URL="https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/ringqtunnel-status"
 
 if curl -fsSL --retry 3 --retry-delay 5 "${STATUS_URL}" -o "${STATUS_CMD}.new" 2>/dev/null; then
     chmod +x "${STATUS_CMD}.new"
@@ -961,6 +961,11 @@ echo -e "  Update   : ${YELLOW}${INSTALL_DIR}/update.sh${NC}"
 echo -e "  Re-run   : ${YELLOW}$0 --yes${NC}"
 echo -e "  Re-config: ${YELLOW}$0 --reconfigure${NC}  (change domain/key)"
 echo -e "  Advanced : ${YELLOW}$0 --advanced --reconfigure${NC}"
+echo ""
+echo -e "${BOLD}Web pages (from a computer on this office network):${NC}"
+echo -e "  Status page : ${YELLOW}http://${LAN_IP}:${ADMIN_PORT}/${NC}  (tunnel, phones, calls both ways, connection test)"
+echo -e "  Settings    : ${YELLOW}http://${LAN_IP}:${ADMIN_PORT}/settings${NC}  (change PBX or tunnel key; sign in with the tunnel key)"
+echo -e "  Updates     : from the RingQ portal, Secure Tunnel, Manage, Update"
 echo ""
 echo -e "${BOLD}Phone provisioning:${NC}"
 echo -e "  SIP Server  : ${YELLOW}${LAN_IP}${NC}  (port ${UDP_PORT} UDP)"

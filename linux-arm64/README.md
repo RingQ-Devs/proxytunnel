@@ -1,6 +1,18 @@
-# RingQ Secure Tunnel Client 3.2 for linux/arm64 (Fanvil A710)
+# RingQ Secure Tunnel Client 3.4 for linux/arm64 (Fanvil A710)
 
-Everything in this folder as one download: [ringq-tunnel-3.2-linux-arm64.zip](https://github.com/RingQ-Devs/proxytunnel/raw/main/linux-arm64/ringq-tunnel-3.2-linux-arm64.zip). SHA-256 of the zip: `adeed8a1b6105fb662998da29f04941a0a313546ad61aa5859aa1e181bc1b487`.
+Everything in this folder as one download: [ringq-tunnel-3.4-linux-arm64.zip](https://github.com/RingQ-Devs/proxytunnel/raw/main/linux-arm64/ringq-tunnel-3.4-linux-arm64.zip). SHA-256 of the zip: `252f0c98ac5a5342de89a83970738a6d3d0c91a71779bcd46082186fcb9515a9`.
+
+## What's new in 3.4
+
+- Audio: the client now sends the PBX's audio to each phone from the same port the phone sends to. Some phones (for example Fanvil) dropped audio sent from another port, which gave one-way audio.
+- Calls that end without a BYE no longer keep their media ports; a re-INVITE updates both directions.
+- Remote management from the RingQ portal (Secure Tunnel, Manage): restart, reboot, clear stuck media, collect logs, daily restart. Restart and reboot can wait until no call is up.
+- One-press update from the RingQ portal. The client downloads the new version from its own PBX, checks its SHA-256, tests it, and goes back to the old version by itself if the new one does not connect.
+- Status page on the LAN: `http://<LAN IP>:8899/` shows the tunnel, registered phones, calls with audio counted both ways, and a connection test.
+- Settings page: `http://<LAN IP>:8899/settings` changes the PBX and the tunnel key. Sign in with the current tunnel key; new settings are saved only after the PBX accepts them.
+- One web page password for the status and settings pages, set from the RingQ portal (Secure Tunnel, Manage). Until one is set, the settings page asks for the tunnel key.
+- The RingQ logo on the box pages.
+- The service unit restarts the client every time it exits (the portal's restart and update rely on this).
 
 ## Contents
 
@@ -30,7 +42,7 @@ Without systemd, run it directly and restart it on failure:
 /root/ringqproxy/sipproxy -c /root/ringqproxy/sip-proxy.yaml --log-level Info
 ```
 
-Health check: `GET http://<admin addr>/healthz` answers `ok`. The admin address is set under `admin.addr` in the configuration.
+Health check: `GET http://<admin addr>/healthz` answers `ok`. The status page is `http://<admin addr>/` and the settings page `http://<admin addr>/settings`. The admin address is set under `admin.addr` in the configuration; keep it on the LAN address, never a public one.
 
 ## Device ID
 

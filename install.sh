@@ -127,7 +127,7 @@ ARCH=$(uname -m)
 case "$ARCH" in
     x86_64)  GO_ARCH="amd64" ;;
     aarch64) GO_ARCH="arm64" ;;
-    armv7l)  GO_ARCH="armv6l" ;;
+    armv7l)  error "32-bit ARM is not supported. Install a 64-bit OS (for example Raspberry Pi OS 64-bit) and run this again."; exit 1 ;;
     *) error "Unsupported architecture: $ARCH"; exit 1 ;;
 esac
 ok "Architecture: ${ARCH}"
@@ -532,7 +532,15 @@ if $NEED_BUILD; then
 
     GO_FILE_COUNT=$(find "${BUILD_DIR}" -maxdepth 3 -name "*.go" 2>/dev/null | wc -l)
     PREBUILT_BINARY=""
-    for candidate in "${BUILD_DIR}/${BINARY_NAME}" "${BUILD_DIR}/bin/${BINARY_NAME}"; do
+    # The repo root holds the x86-64 build; ARM64 devices (Raspberry Pi 4/5,
+    # Fanvil A710 ...) need linux-arm64/. Never fall back to the x86-64 file
+    # on ARM: it cannot run there.
+    if [[ "${GO_ARCH}" == "arm64" ]]; then
+        BIN_CANDIDATES=("${BUILD_DIR}/linux-arm64/${BINARY_NAME}")
+    else
+        BIN_CANDIDATES=("${BUILD_DIR}/${BINARY_NAME}" "${BUILD_DIR}/bin/${BINARY_NAME}")
+    fi
+    for candidate in "${BIN_CANDIDATES[@]}"; do
         if [[ -f "${candidate}" ]]; then
             # GitHub strips execute bits on push -- restore before checking.
             chmod +x "${candidate}" 2>/dev/null || true
@@ -832,7 +840,11 @@ VER=$(git -C "${BUILD_DIR}" rev-parse --short HEAD 2>/dev/null || echo "unknown"
 
 # Detect what is in the repo: pre-built binary or source files?
 PREBUILT=""
-for candidate in "${BUILD_DIR}/${BINARY_NAME}" "${BUILD_DIR}/bin/${BINARY_NAME}"; do
+case "$(uname -m)" in
+    aarch64) CANDIDATES=("${BUILD_DIR}/linux-arm64/${BINARY_NAME}") ;;
+    *)       CANDIDATES=("${BUILD_DIR}/${BINARY_NAME}" "${BUILD_DIR}/bin/${BINARY_NAME}") ;;
+esac
+for candidate in "${CANDIDATES[@]}"; do
     if [[ -f "${candidate}" ]] && file "${candidate}" 2>/dev/null | grep -qi 'ELF'; then
         PREBUILT="${candidate}"; break
     fi

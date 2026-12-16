@@ -1,17 +1,17 @@
 {
   "product": "ringq-secure-tunnel",
-  "version": "3.4.3",
-  "released": "2026-12-15",
-  "notes": "Desk phones come back on their own within 2 minutes after the box restarts or updates (the box now asks phones to re-register every 2 minutes). Includes everything in 3.4.2.",
+  "version": "3.4.4",
+  "released": "2026-12-16",
+  "notes": "On a RingQ appliance, the Secure Tunnel page can switch the box back to the RingQ phone system. The installer also keeps the public address when it reuses a saved configuration. Includes everything in 3.4.3.",
   "builds": {
     "amd64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/sipproxy",
-      "sha256": "e6e65043b7d5ad81f1d098dd3f792d703a76b33989bf814a0cb1767313e7a71a",
-      "size": 11665592
+      "sha256": "b3c733fbdd56740be248656afd5f9e5e90f2fa2b32d0556dda779b010d468e11",
+      "size": 11673784
     },
     "arm64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/linux-arm64/sipproxy",
-      "sha256": "7338019b92daee7ddd9a8435ee4638e712a03d570e2775521fcbaf19ca318c3b",
+      "sha256": "8ac73b9ee13152a59d7ce434cad2ec192faeefbe66c8e859013e4b38d6ba111d",
       "size": 11010232
     }
   }

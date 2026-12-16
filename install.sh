@@ -229,6 +229,7 @@ if ($OPT_YES || $OPT_REINSTALL) && $CONFIG_EXISTS && ! $OPT_RECONFIGURE; then
         warn "LAN IP missing in the existing config; using detected ${LAN_IP}"
     [[ -z "${UDP_PORT}" ]]   && UDP_PORT=5060
     [[ -z "${TCP_PORT}" ]]   && TCP_PORT=5061
+    [[ -z "${PUBLIC_IP}" ]]  && PUBLIC_IP="${DETECTED_PUBLIC_IP}"
     [[ -z "${ADMIN_PORT}" ]] && ADMIN_PORT=8899
     echo -e "${CYAN}  Using existing configuration (--yes). Use --reconfigure to change.${NC}"
 else

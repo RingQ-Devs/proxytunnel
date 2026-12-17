@@ -1,17 +1,17 @@
 {
   "product": "ringq-secure-tunnel",
-  "version": "3.4.4",
-  "released": "2026-12-16",
-  "notes": "On a RingQ appliance, the Secure Tunnel page can switch the box back to the RingQ phone system. The installer also keeps the public address when it reuses a saved configuration. Includes everything in 3.4.3.",
+  "version": "3.4.5",
+  "released": "2026-12-17",
+  "notes": "BLF keys on desk phones behind the box work: the lamps follow calls, also for phones behind the same box, and come back within 2 minutes after the box restarts. Includes everything in 3.4.4.",
   "builds": {
     "amd64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/sipproxy",
-      "sha256": "b3c733fbdd56740be248656afd5f9e5e90f2fa2b32d0556dda779b010d468e11",
-      "size": 11673784
+      "sha256": "cb46ba362021d34355ec200d9693f45a22e8a794a963e595cb3603652f4ea81f",
+      "size": 11677880
     },
     "arm64": {
       "url": "https://raw.githubusercontent.com/RingQ-Devs/proxytunnel/main/linux-arm64/sipproxy",
-      "sha256": "8ac73b9ee13152a59d7ce434cad2ec192faeefbe66c8e859013e4b38d6ba111d",
+      "sha256": "5a7956f9d0c08c7b57f85db5db9bf5b5f87f0ebf8bbdcd7ef3f961eee3d522e9",
       "size": 11010232
     }
   }
